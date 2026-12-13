@@ -5,12 +5,12 @@
 Макет и спецификация:
 
 - [Дизайн в Figma](https://www.figma.com/design/p7yNL8m9NGBdPrZBg1naRC/?node-id=0-1)
-- [Спецификация в Figma](https://www.figma.com/design/p7yNL8m9NGBdPrZBg1naRC/?node-id=3-5)
+- [Спецификация в Figma](https://www.figma.com/design/p7yNL8m9NGBdPrZBg1naRC/?node-id=58-1512)
 
 ## Что нужно на компьютере
 
 1. [Node.js](https://nodejs.org/) (вместе с ним ставится npm).
-2. По желанию [Git](https://git-scm.com/) — чтобы сохранять версии файлов. Сейчас Git на этом компьютере не найден.
+2. [Git](https://git-scm.com/) — чтобы сохранять версии файлов (репозиторий ведётся в ветке main).
 
 Проверка в терминале:
 
