@@ -1,0 +1,76 @@
+:root {
+  --c-black: #000000;
+  --c-white: #ffffff;
+  --c-red: #d21801;
+  --c-yellow: #ede909;
+  --c-blue: #0c0be2;
+  --c-blue-light: #0ad0ed;
+  --c-gray: #313131;
+
+  --font-ui: 'IBM Plex Mono', 'WW Symbols', ui-monospace, monospace;
+  --font-tree: 'Roboto Mono', 'WW Symbols', ui-monospace, monospace;
+
+  /* Desktop (≥1024, макет 1440×900) */
+  --frame-h: 900px;
+  --inset: 48px;
+  --header-h: 220px;
+  --fs-title: 32px; --lh-title: 42px;
+  --fs-btn: 32px; --lh-btn: 42px;
+  --fs-help: 32px; --lh-help: 42px;
+  --btn-pad-top: 0px;      /* верхние кнопки шагов: [ очистить ] [ готово ] */
+  --top-btn-top: 36px;
+  --help-bottom: 48px;
+  --choose-bottom: 48px;
+  --add-bottom: 48px;
+  --stage-top: 309px; --stage-h: 282px;
+  --size-gap: 80px;
+  --orn-row-bottom: 48px; --orn-gap: 12px;
+  --top-row-bottom: 48px;
+  --color-row-bottom: 48px;
+  --wish-top: 401px; --wish-gap: 20px; --fs-counter: 28px; --lh-counter: 36px;
+  --field-w: 528px; --field-fs: 32px; --field-lh: 42px;
+  --status-top: 377px; --status-w: 834px; --status-gap: 20px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --frame-h: 1024px;
+    --inset: 36px;
+    --header-h: 180px;
+    --btn-pad-top: 9px;
+    --top-btn-top: 28px;
+    --help-bottom: 36px;
+    --choose-bottom: 36px;
+    --add-bottom: 36px;
+    --stage-top: 379px; --stage-h: 282px;
+    --size-gap: 64px;
+    --orn-row-bottom: 128px; --orn-gap: 8px;
+    --top-row-bottom: 36px;
+    --color-row-bottom: 36px;
+    --wish-top: 360px; --wish-gap: 16px; --fs-counter: 32px; --lh-counter: 42px;
+    --field-w: 514px;
+    --status-top: 439px; --status-w: 643px; --status-gap: 20px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --frame-h: 844px;
+    --inset: 24px;
+    --header-h: 132px;
+    --fs-title: 24px; --lh-title: 31px;
+    --fs-btn: 20px; --lh-btn: 26px;
+    --fs-help: 24px; --lh-help: 30px;
+    --btn-pad-top: 12px;
+    --top-btn-top: 20px;
+    --help-bottom: 28px;
+    --choose-bottom: 90px;
+    --add-bottom: 60px;
+    --stage-top: 317px; --stage-h: 210px;
+    --size-gap: 18px;
+    --orn-row-bottom: 90px; --orn-gap: 6px;
+    --top-row-bottom: 90px;
+    --color-row-bottom: 84px;
+    --wish-top: 388px; --wish-gap: 12px; --fs-counter: 24px; --lh-counter: 31px;
+    --field-w: 324px; --field-fs: 20px; --field-lh: 26px;
+    --status-top: 314px; --status-w: 342px; --status-gap: 32px;
+  }
+}

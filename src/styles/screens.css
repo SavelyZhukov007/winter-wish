@@ -1,0 +1,58 @@
+/* ---------- Экраны шагов (белые, без шапки) ---------- */
+.screen { position: relative; width: 100%; min-height: max(100dvh, var(--frame-h)); background: var(--c-white); overflow: hidden; }
+.screen__title {
+  position: absolute; top: 140px; left: var(--inset); right: var(--inset); margin: 0;
+  font-size: var(--fs-title); line-height: var(--lh-title); font-weight: 400; text-align: center; white-space: pre-line;
+}
+.screen__tl { position: absolute; top: var(--top-btn-top); left: var(--inset); }
+.screen__tr { position: absolute; top: var(--top-btn-top); right: var(--inset); }
+.screen__bl { position: absolute; bottom: var(--help-bottom); left: var(--inset); }
+.screen__br { position: absolute; bottom: 45px; right: var(--inset); }
+.screen__bc { position: absolute; left: 0; right: 0; margin-inline: auto; width: fit-content; }
+.screen__choose { bottom: var(--choose-bottom); }
+.screen__orn-row { bottom: var(--orn-row-bottom); }
+.screen__top-row { bottom: var(--top-row-bottom); }
+.screen__color-row { bottom: var(--color-row-bottom); }
+.screen__stage {
+  position: absolute; top: var(--stage-top); height: var(--stage-h); left: 0; right: 0;
+  display: flex; justify-content: center; align-items: flex-end;
+}
+.size-picker { display: flex; align-items: flex-end; gap: var(--size-gap); }
+.size-picker__item { display: block; padding: 0; background: none; }
+.screen__wish { position: absolute; top: var(--wish-top); left: 0; right: 0; display: flex; justify-content: center; }
+@media (max-width: 1023px) { .screen__title { top: 140px; } }
+@media (max-width: 767px) {
+  .screen__title { top: 104px; }
+  .screen__br { bottom: 28px; right: 30px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .screen__top-row { bottom: 36px; }
+}
+
+/* ---------- Главная / лес ---------- */
+.forest { position: relative; width: 100%; overflow: hidden; background: var(--c-white); }
+.forest > .header { position: absolute; top: 0; left: 0; right: 0; z-index: 0; }
+.forest__header-ui { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3000; }
+.forest__header-ui .header__right { position: absolute; top: 36px; right: 48px; }
+@media (min-width: 768px) and (max-width: 1023px) { .forest__header-ui .header__right { top: 28px; right: 36px; } }
+@media (max-width: 767px) { .forest__header-ui .header__right { top: 20px; right: 24px; } }
+.forest > .header .header__right { visibility: hidden; }
+.forest-tree { position: absolute; display: block; padding: 0; background: none; cursor: default; }
+.forest-tree:focus-visible { outline-offset: 4px; }
+.wish-banner {
+  position: absolute; z-index: 2500; background: var(--c-white); padding: 4px 8px;
+  font-size: 32px; line-height: 42px; white-space: pre; pointer-events: none;
+}
+@media (max-width: 767px) { .wish-banner { font-size: 20px; line-height: 26px; } }
+.add-tree { position: fixed; left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: var(--add-bottom); z-index: 3000; }
+
+/* ---------- Статусы: сохранено / ошибка / нет интернета ---------- */
+.status { position: relative; min-height: max(100dvh, var(--frame-h)); background: var(--c-white); }
+.status__box {
+  position: absolute; top: var(--status-top); left: 0; right: 0; margin-inline: auto; width: min(var(--status-w), calc(100% - 2 * var(--inset)));
+  display: flex; flex-direction: column; align-items: center; gap: var(--status-gap);
+}
+.status--offline .status__box { top: 377px; }
+@media (min-width: 768px) and (max-width: 1023px) { .status--offline .status__box { top: 418px; } }
+@media (max-width: 767px) { .status--offline .status__box { top: 314px; } }
+.status__text { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); text-align: center; white-space: pre-line; }
