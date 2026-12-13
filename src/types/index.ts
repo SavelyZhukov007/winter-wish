@@ -26,5 +26,7 @@ export interface PublishedTree {
   updatedAt: number
   creatorId: string
   positions: Record<Device, Point>
+  /** id группы (2–5 ёлок) или null для одиночной */
+  group?: string | null
   demo?: boolean
 }

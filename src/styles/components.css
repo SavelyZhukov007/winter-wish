@@ -104,3 +104,6 @@
   .logo { gap: 2px; font-size: 24px; line-height: 31px; }
   .logo__garland { width: 42px; height: 4.8px; }
 }
+
+/* Переключатель звука (в Figma нет — тот же текстовый стиль кнопки помощи) */
+@media (max-width: 767px) { .header__right { gap: 12px; } }
