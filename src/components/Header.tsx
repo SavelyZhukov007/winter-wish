@@ -6,7 +6,7 @@ export function Logo() {
   return (
     <span className="logo" role="img" aria-label="Winter Wish">
       <span aria-hidden="true">[</span>
-      <img className="logo__garland" src="/assets/logo-garland.png" alt="" draggable={false} />
+      <img className="logo__garland" src={import.meta.env.BASE_URL + 'assets/logo-garland.png'} alt="" draggable={false} />
       <span aria-hidden="true">]</span>
     </span>
   )

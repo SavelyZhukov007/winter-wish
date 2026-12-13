@@ -1,8 +1,9 @@
 /**
  * Звук: процедурная фоновая мелодия на Web Audio (колокольчики, «Jingle Bells» — общественное достояние)
  * и короткие эффекты. Старт только после первого жеста пользователя (правила автовоспроизведения).
- * Если в public/audio/ лежит background.mp3 (или .ogg) — он используется вместо синтеза.
+ * Если в public/audio/ лежит свой файл и он указан в public/audio/sources.json — он используется вместо синтеза.
  */
+const asset = (p: string) => import.meta.env.BASE_URL + p
 type Note = [number, number] // [midi | 0 = пауза, длительность в долях]
 const M = (n: string) => ({ C: 60, D: 62, E: 64, F: 65, G: 67, A: 69, B: 71 } as Record<string, number>)[n[0]] + 12 * (Number(n.slice(1)) - 4)
 const MELODY: Note[] = [
@@ -65,11 +66,20 @@ class AudioEngine {
   private async probeFile(): Promise<HTMLAudioElement | null> {
     if (this.probed) return this.file
     this.probed = true
-    for (const name of ['background.mp3', 'background.ogg']) {
+    // список пользовательских файлов — в public/audio/sources.json (без 404-запросов к отсутствующим файлам)
+    let names: string[] = []
+    try {
+      const m = await fetch(asset('audio/sources.json'))
+      if (m.ok && (m.headers.get('content-type') ?? '').includes('json')) {
+        const j = (await m.json()) as { background?: unknown }
+        if (Array.isArray(j.background)) names = j.background.filter((n): n is string => typeof n === 'string')
+      }
+    } catch { /* нет манифеста — синтез */ }
+    for (const name of names) {
       try {
-        const r = await fetch('/audio/' + name, { method: 'HEAD' })
+        const r = await fetch(asset('audio/' + name), { method: 'HEAD' })
         if (r.ok && (r.headers.get('content-type') ?? '').startsWith('audio')) {
-          const a = new Audio('/audio/' + name); a.loop = true; a.volume = 0.3
+          const a = new Audio(asset('audio/' + name)); a.loop = true; a.volume = 0.3
           this.file = a; return a
         }
       } catch { /* нет файла — синтез */ }
